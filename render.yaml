@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: seedance-proxy
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: ARK_API_KEY
+        sync: false
+      - key: PROXY_TOKEN
+        generateValue: true
+      - key: ARK_BASE_URL
+        value: https://ark.cn-beijing.volces.com/api/v3
+      - key: ARK_MODEL
+        value: ep-20261220220550-tb6dk
